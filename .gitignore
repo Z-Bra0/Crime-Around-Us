@@ -1,0 +1,7 @@
+/.playwright-cli/
+/output/
+/_site/
+/.jekyll-cache/
+.DS_Store
+__pycache__/
+*.py[cod]

@@ -1,0 +1,19 @@
+{% assign preview_title = include.title | default: 'Crime Around Us · NYC' -%}
+{% assign preview_description = 'Explore public NYPD reports across all five boroughs of New York City.' -%}
+{% assign preview_image = '/assets/social-card.png?v=full-map' | absolute_url -%}
+{% assign preview_image_alt = 'Crime Around Us alongside a close-up map of the streets around Manhattan and the East River' -%}
+<meta name="description" content="{{ preview_description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crime Around Us">
+  <meta property="og:title" content="{{ preview_title | escape }}">
+  <meta property="og:description" content="{{ preview_description }}">
+  <meta property="og:image" content="{{ preview_image }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ preview_image_alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ preview_title | escape }}">
+  <meta name="twitter:description" content="{{ preview_description }}">
+  <meta name="twitter:image" content="{{ preview_image }}">
+  <meta name="twitter:image:alt" content="{{ preview_image_alt }}">

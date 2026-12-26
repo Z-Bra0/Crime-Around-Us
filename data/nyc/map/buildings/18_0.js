@@ -1,0 +1,1 @@
+AtlasBuildings.register("18_0","H4sIAAAAAAAA/yVN2w0AMQhaCJOitY9Zmu6/xmEv8QOQxzkkGzjmhi9QByM8wA5LTDHhLbkVXzDpDgshTyRslm4yycCsvD9TXBy2PVTaepXqv56XfChqav8BUQ2mIwImrd/7AYgNoJ2bAAAA");

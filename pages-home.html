@@ -1,0 +1,6 @@
+---
+permalink: /index.html
+---
+{%- capture home -%}{% include_relative index.html %}{%- endcapture -%}
+{%- capture preview -%}{% include social-preview.html %}{%- endcapture -%}
+{{- home | replace: '<!-- social preview -->', preview -}}
