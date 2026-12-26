@@ -5,3 +5,15 @@
 .DS_Store
 __pycache__/
 *.py[cod]
+
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and editor settings
+.venv/
+.idea/
+.vscode/
