@@ -2,17 +2,12 @@
 
 import re
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
-from runpy import run_path
 from time import sleep
 from urllib.error import HTTPError, URLError
 
-from asset_payload import pack_addresses
+from scripts.common.asset_payload import pack_addresses
+from scripts.nyc.basemap import MAP_ROOT, point, query
 
-helpers = run_path(str(Path(__file__).with_name("prepare-data.py")))
-MAP_ROOT = helpers["MAP_ROOT"]
-query = helpers["query"]
-point = helpers["point"]
 DATASET = "uf93-f8nk"
 PAGE_SIZE = 50000
 VALID = "the_geom IS NOT NULL AND house_number IS NOT NULL AND full_street_name IS NOT NULL"

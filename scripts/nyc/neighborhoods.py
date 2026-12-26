@@ -1,15 +1,7 @@
 """Prepare NYC's residential NTA boundaries and their interior map labels."""
 
-from pathlib import Path
-
-from runpy import run_path
-
-from asset_payload import pack_json
-
-helpers = run_path(str(Path(__file__).with_name("prepare-data.py")))
-MAP_ROOT = helpers["MAP_ROOT"]
-point = helpers["point"]
-query = helpers["query"]
+from scripts.common.asset_payload import pack_json
+from scripts.nyc.basemap import MAP_ROOT, point, query
 
 
 def ring_area(ring):

@@ -14,10 +14,10 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
 
-from asset_payload import pack_json, unpack_json
-from incident_categories import CATEGORIES, complaint_category
+from scripts.common.asset_payload import pack_json, unpack_json
+from scripts.common.incident_categories import CATEGORIES, complaint_category
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CITY_ROOT = ROOT / "data" / "nyc"
 MAP_ROOT = CITY_ROOT / "map"
 BASE_MAP = MAP_ROOT / "base.js"

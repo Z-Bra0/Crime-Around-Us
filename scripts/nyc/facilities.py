@@ -8,14 +8,10 @@ import math
 import re
 import zipfile
 from functools import lru_cache
-from pathlib import Path, PurePosixPath
-from runpy import run_path
+from pathlib import PurePosixPath
 
-from asset_payload import unpack_addresses, unpack_json
-
-helpers = run_path(str(Path(__file__).with_name("prepare-data.py")))
-download, point, query = (helpers[key] for key in ("download", "point", "query"))
-MAP_ROOT, BOROUGHS = helpers["MAP_ROOT"], helpers["BOROUGHS"]
+from scripts.common.asset_payload import unpack_addresses, unpack_json
+from scripts.nyc.basemap import BOROUGHS, MAP_ROOT, download, point, query
 
 GTFS = [
     ("https://nycferry.connexionz.net/rtt/public/resource/gtfs.zip", "ferry", "NYC Ferry", "4"),

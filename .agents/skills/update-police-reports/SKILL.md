@@ -9,10 +9,10 @@ Identify the source, reporting agency, jurisdiction, report type, and requested 
 
 ## Normalize a source
 
-Use `scripts/normalize-police-reports.py` for incident records in CSV, JSON, or GeoJSON. Pass the agency, source citation, and a field map using the source's actual column names or dotted JSON paths. Use a source-specific export or extraction step for other input formats. For aggregate tables or narrative reports, preserve their structure and coverage in the requested output. The incident importer requires a stable incident identifier and incident date for each row.
+Use `scripts/common/normalize_police_reports.py` for incident records in CSV, JSON, or GeoJSON. Pass the agency, source citation, and a field map using the source's actual column names or dotted JSON paths. Use a source-specific export or extraction step for other input formats. For aggregate tables or narrative reports, preserve their structure and coverage in the requested output. The incident importer requires a stable incident identifier and incident date for each row.
 
 ```sh
-python3 scripts/normalize-police-reports.py reports.csv \
+python3 scripts/common/normalize_police_reports.py reports.csv \
   --agency 'Example Police Department' --source 'Public incident export, March 2026' \
   --fields '{"id":"case_number","date":"occurred_on","offense":"offense_description"}' \
   --month 2026-03 > /tmp/normalized-reports.json

@@ -6,14 +6,11 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
-from runpy import run_path
 from urllib.error import HTTPError, URLError
 
-from asset_payload import pack_buildings
+from scripts.common.asset_payload import pack_buildings
+from scripts.nyc.basemap import MAP_ROOT, point
 
-helpers = run_path(str(Path(__file__).with_name("prepare-data.py")))
-point, MAP_ROOT = helpers["point"], helpers["MAP_ROOT"]
 SOURCE = "https://data.cityofnewyork.us/resource/5zhs-2jue.json?"
 TILE_METERS = 1800
 PAGE_SIZE = 30000

@@ -1,12 +1,8 @@
 """Build the static park shapes used by the NYC basemap."""
 
 import json
-from pathlib import Path
-from runpy import run_path
 
-helpers = run_path(str(Path(__file__).with_name("prepare-data.py")))
-MAP_ROOT = helpers["MAP_ROOT"]
-query, simplify = helpers["query"], helpers["simplify"]
+from scripts.nyc.basemap import MAP_ROOT, query, simplify
 
 
 def main():

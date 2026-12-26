@@ -17,7 +17,9 @@ Open `http://127.0.0.1:4177/`. The preview serves the month URLs and the fallbac
 - `map/<city>/index.html` is each city's map entry. The root `index.html` opens New York City, and `map/index.html` lists the available cities.
 - `style.css` defines the shared styles.
 - `assets/js/` contains the browser code, and `i18n/` contains translations and localization code.
-- `scripts/` contains the local preview and Python data tools.
+- `scripts/` contains the preview server, monthly NYC importer, and page generator.
+- `scripts/nyc/` contains the NYC map builders. Run them as modules from the repository root, for example `python3 -m scripts.nyc.buildings`. The other modules are `basemap`, `addresses`, `neighborhoods`, `parks`, and `facilities`.
+- `scripts/common/` contains data compression, incident categories, and the local export normalizer. Run `python3 scripts/common/normalize_police_reports.py --help` for import options.
 - `data/<city>/` contains that city's map and report data. The generated month links live under `map/<city>/`.
 - `_config.yml`, `_includes/`, and `404.html` configure the GitHub Pages output.
 
