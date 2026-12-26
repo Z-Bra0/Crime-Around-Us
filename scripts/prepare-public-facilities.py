@@ -11,7 +11,7 @@ from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from runpy import run_path
 
-from asset_payload import unpack_json
+from asset_payload import unpack_addresses, unpack_json
 
 helpers = run_path(str(Path(__file__).with_name("prepare-data.py")))
 download, point, query = (helpers[key] for key in ("download", "point", "query"))
@@ -105,7 +105,7 @@ def normalize_street(text):
 @lru_cache(maxsize=8)
 def address_shard(prefix):
     script = (MAP_ROOT / "addresses" / f"{prefix}.js").read_text(encoding="utf-8")
-    streets, rows = unpack_json(script.split('"', 4)[3])
+    streets, rows = unpack_addresses(script.split('"', 4)[3])
     return [normalize_street(street) for street in streets], rows
 
 

@@ -7,7 +7,7 @@ from runpy import run_path
 from time import sleep
 from urllib.error import HTTPError, URLError
 
-from asset_payload import pack_json
+from asset_payload import pack_addresses
 
 helpers = run_path(str(Path(__file__).with_name("prepare-data.py")))
 MAP_ROOT = helpers["MAP_ROOT"]
@@ -62,7 +62,7 @@ def main():
         street_ids = {street: i for i, street in enumerate(streets)}
         rows = [[house, street_ids[street], borough, zip_code, x, y]
                 for house, street, borough, zip_code, x, y in sorted(records)]
-        payload = pack_json([streets, rows])
+        payload = pack_addresses(streets, rows)
         (output / f"{prefix}.js").write_text(f'AtlasAddress.register("{prefix}","{payload}");\n', encoding="utf-8")
     print(f"{sum(map(len, groups.values())):,} NYC address points across {len(groups)} local shards")
 

@@ -1,7 +1,5 @@
 """Build zoomed-in NYC footprint tiles from the city's open building data."""
 
-import base64
-import gzip
 import json
 import time
 import urllib.parse
@@ -11,6 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from runpy import run_path
 from urllib.error import HTTPError, URLError
+
+from asset_payload import pack_buildings
 
 helpers = run_path(str(Path(__file__).with_name("prepare-data.py")))
 point, MAP_ROOT = helpers["point"], helpers["MAP_ROOT"]
@@ -109,8 +109,7 @@ def main():
         key = f"{tx}_{ty}"
         keys.append(key)
         data[-1] = ord("]")
-        binary = gzip.compress(b"[" + data, compresslevel=6, mtime=0)
-        payload = base64.b64encode(binary).decode("ascii")
+        payload = pack_buildings(json.loads(b"[" + data))
         (output / f"{key}.js").write_text(f'AtlasBuildings.register("{key}","{payload}");\n', encoding="utf-8")
     manifest = json.dumps({"meters": TILE_METERS, "keys": keys}, separators=(",", ":"))
     (output / "index.js").write_text(f"const AtlasBuildingTiles={manifest};\n", encoding="utf-8")

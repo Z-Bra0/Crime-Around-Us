@@ -14,13 +14,14 @@ const AtlasBuildings = (() => {
     encoded.set(key, payload);
   }
 
-  function buildPath(rings, {x, y}) {
+  function buildPath([startsX, startsY, edges], {x, y}) {
     const path = new Path2D();
-    for (const ring of rings) {
-      let worldX = x + ring[0];
-      let worldY = y + ring[1];
+    for (let index = 0; index < edges.length; index++) {
+      const ring = edges[index];
+      let worldX = x + startsX[index];
+      let worldY = y + startsY[index];
       path.moveTo(worldX, worldY);
-      for (let i = 2; i < ring.length; i += 2) {
+      for (let i = 0; i < ring.length; i += 2) {
         worldX += ring[i];
         worldY += ring[i + 1];
         path.lineTo(worldX, worldY);
@@ -33,7 +34,7 @@ const AtlasBuildings = (() => {
   function load(tile) {
     const {key} = tile;
     const script = document.createElement("script");
-    script.src = assetDirectory + key + ".js";
+    script.src = assetDirectory + key + ".js?format=columns";
     pending.add(key);
     script.onload = async () => {
       const payload = encoded.get(key);

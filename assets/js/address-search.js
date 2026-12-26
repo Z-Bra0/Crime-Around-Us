@@ -26,7 +26,7 @@ const AtlasAddress = (() => {
     if (pending.has(prefix)) return pending.get(prefix);
     const loaded = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = assetDirectory + prefix + ".js?format=gzip";
+      script.src = assetDirectory + prefix + ".js?format=columns";
       script.onload = () => {
         script.remove();
         const payload = encoded.get(prefix);
@@ -39,8 +39,17 @@ const AtlasAddress = (() => {
         reject(new Error("Address index unavailable"));
       };
       document.head.append(script);
-    }).then(([streets, rows]) => {
-      const shard = {streets, normalized: new Map(), rows};
+    }).then(([streets, columns]) => {
+      const [houses, ids, boroughIds, zipCodes, xs, ys] = columns;
+      // Restore coordinates in place, keeping the columns for binary search.
+      const lastX = new Float64Array(streets.length);
+      const lastY = new Float64Array(streets.length);
+      for (let i = 0; i < houses.length; i++) {
+        const id = ids[i];
+        xs[i] = lastX[id] += xs[i];
+        ys[i] = lastY[id] += ys[i];
+      }
+      const shard = {streets, normalized: new Map(), houses, ids, boroughIds, zipCodes, xs, ys};
       shards.set(prefix, shard);
       while (shards.size > 8) shards.delete(shards.keys().next().value);
       return shard;
@@ -88,12 +97,12 @@ const AtlasAddress = (() => {
   }
 
   // The build sorts each shard by the original uppercase house number.
-  function firstHouseAtOrAfter(rows, house) {
+  function firstHouseAtOrAfter(houses, house) {
     let lower = 0;
-    let upper = rows.length;
+    let upper = houses.length;
     while (lower < upper) {
       const middle = (lower + upper) >>> 1;
-      if (rows[middle][0] < house) lower = middle + 1;
+      if (houses[middle] < house) lower = middle + 1;
       else upper = middle;
     }
     return lower;
@@ -103,16 +112,19 @@ const AtlasAddress = (() => {
     const data = await load(query.prefix);
     const typedHouse = query.house.toUpperCase();
     const matches = [];
-    const first = firstHouseAtOrAfter(data.rows, typedHouse);
-    for (let index = first; index < data.rows.length; index++) {
-      const [house, id, borough, zipCode, x, y] = data.rows[index];
+    const first = firstHouseAtOrAfter(data.houses, typedHouse);
+    for (let index = first; index < data.houses.length; index++) {
+      const house = data.houses[index];
       if (!house.startsWith(typedHouse)) break;
+      const borough = data.boroughIds[index];
+      const zipCode = data.zipCodes[index];
+      const id = data.ids[index];
       if (query.borough && borough !== query.borough || query.zipCode && zipCode !== query.zipCode) continue;
       if (!data.normalized.has(id)) data.normalized.set(id, normalize(data.streets[id]));
       const streetRank = matchStreet(data.normalized.get(id), query.street);
       if (streetRank < 0) continue;
       matches.push({name: house + " " + titleCase(data.streets[id]), city: boroughs[borough], zipCode,
-        point: [x, y], rank: (house === typedHouse ? 0 : 5) + streetRank});
+        point: [data.xs[index], data.ys[index]], rank: (house === typedHouse ? 0 : 5) + streetRank});
     }
     matches.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name) || a.city.localeCompare(b.city));
     const seen = new Set();
