@@ -590,7 +590,8 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   padding: 0;
   list-style: none;
 }
-.source-links a { display: block; padding: 4px 0; color: #f0b3c9; font-size: 12px; }
+.source-dialog a { color: #f0b3c9; }
+.source-links a { display: block; padding: 4px 0; font-size: 12px; }
 .legend {
   display: grid;
   justify-items: start;

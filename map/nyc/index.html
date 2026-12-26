@@ -9,11 +9,11 @@
   <title>Crime Around Us · NYC</title>
   {% include social-preview.html city="nyc" %}
   <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png?v=folded-map">
-  <link rel="stylesheet" href="../../style.css?v=category-scrollbar">
+  <link rel="stylesheet" href="../../style.css?v=about-project">
   <script defer src="../../i18n/runtime.js?v=month-navigation"></script>
-  <script defer src="../../i18n/en.js?v=share-map"></script>
-  <script defer src="../../i18n/es.js?v=share-map"></script>
-  <script defer src="../../i18n/zh-CN.js?v=share-map"></script>
+  <script defer src="../../i18n/en.js?v=about-project"></script>
+  <script defer src="../../i18n/es.js?v=about-project"></script>
+  <script defer src="../../i18n/zh-CN.js?v=about-project"></script>
   <script defer src="../../i18n/report-terms.js?v=report-range"></script>
   <script defer src="../../assets/js/map-icons.js?v=png"></script>
   <script defer src="../../assets/js/payload.js"></script>
@@ -187,11 +187,12 @@
   </dialog>
   <dialog id="data-sources" class="source-dialog" aria-labelledby="data-sources-title">
     <header class="source-dialog-heading">
-      <h2 id="data-sources-title" data-i18n="sources">Data and methods</h2>
+      <h2 id="data-sources-title" data-i18n="aboutProject">About this project</h2>
       <form method="dialog">
-        <button class="source-dialog-close" aria-label="Close data and methods" data-i18n-aria="closeSources" autofocus>×</button>
+        <button class="source-dialog-close" aria-label="Close project information" data-i18n-aria="closeAboutProject" autofocus>×</button>
       </form>
     </header>
+    <p><a href="https://github.com/Z-Bra0/Crime-Around-Us" target="_blank" rel="noopener" data-i18n="githubRepository">View source on GitHub</a></p>
     <h3 data-i18n="methods">Counting methods</h3>
     <p data-i18n="methodsText">Reports are counted by incident date and deduplicated by report ID. Borough totals use the borough listed in each report. Neighborhood totals use the published coordinates. The map scale is approximate.</p>
     <p data-i18n="methodsRoutes">Routes help you explore nearby reports. Straight lines on subway routes show the order of stops. Driving routes follow road directions. Individual turn restrictions have yet to be verified.</p>
