@@ -453,7 +453,11 @@
       ctx.save();
       ctx.translate(x, y);
       mapIcons.draw(ctx, id, 0, 0, 18);
-      if (reports.includes(state.selectedComplaint)) {
+      // Filtering can rebuild the group array on every draw.
+      const selected = activeComplaintGroup
+        ? reports.length === activeComplaintGroup.length && reports.every((report, i) => report === activeComplaintGroup[i])
+        : state.selectedComplaint && reports.includes(state.selectedComplaint);
+      if (selected) {
         ctx.beginPath();
         ctx.moveTo(-6, 10);
         ctx.lineTo(6, 10);
@@ -936,22 +940,20 @@
     }));
   }
 
+  function setComplaintSelection(report, group) {
+    if (state.selectedComplaint === report && activeComplaintGroup === group) return;
+    state.selectedComplaint = report;
+    activeComplaintGroup = group;
+    scheduleDraw();
+  }
+
   function showInfo(info, reports = null) {
-    const report = info?.report || null;
-    if (state.selectedComplaint !== report) {
-      state.selectedComplaint = report;
-      scheduleDraw();
-    }
-    activeComplaintGroup = reports;
+    setComplaintSelection(info?.report || null, reports);
     mapInfo.show(info, reports);
   }
 
   function closeInfo() {
-    if (state.selectedComplaint) {
-      state.selectedComplaint = null;
-      scheduleDraw();
-    }
-    activeComplaintGroup = null;
+    setComplaintSelection(null, null);
     mapInfo.close();
   }
 
